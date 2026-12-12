@@ -30,7 +30,8 @@
 - [x] 4.3 Configure the daily schedule and monthly Full rebuilds, and enable incremental publication only after the platform secret contract and gates are ready.
 - [x] 4.4 Update `specs/azure-architecture.md` with the revised design, cadence, rollback procedure and measurements; run the repository test suite.
 - [x] 4.5 Agree the username/password JSON payload with the operator; enroll the secret and redeploy to establish the scoped grant.
-- [ ] 4.6 Verify a fresh production ingestion and the first incremental production release.
+- [x] 4.6 Verify a fresh production ingestion and the first incremental production release.
+  - Verified 2026-12-12 from the job's console logs: the first incremental release published 0547 on 2026-11-18; every daily Update from 0547 to 0571 has since been applied and published without a gap (327–8,270 enterprises updated per run), and the monthly Full rebuild published 0560 on 2026-11-30. All executions succeeded and every validation passed. Runs take 6–11 min with a peak of about 3.6 GB of the job's 8 GiB.
   - Production execution `kbo-build-shdhx77` published extract 0545 on 2026-11-15 (Full, built before incremental publication was deployed, so without a source snapshot).
   - Execution `kbo-build-29914920` rebuilt 0546 as a Full on 2026-11-17 and stored `.state/source-0546.zip`; the next extract should take the incremental path.
   - Dropped by decision (2026-11-17): rotation is not tested because the SFTP credential is not expected to change; no live denied-read test from the web identity. Configuration check: `id-kbo` (web) has only AcrPull; only `id-kbo-build-secrets` (job only) has Key Vault Secrets User, scoped to `kbo--build--sftp-credential`.
